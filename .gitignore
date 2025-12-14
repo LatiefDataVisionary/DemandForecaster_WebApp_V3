@@ -1,0 +1,78 @@
+# ==============================================================================
+# File .gitignore untuk Proyek DemandForecaster Pro
+# ==============================================================================
+#
+# TUJUAN:
+# File ini menentukan file dan folder yang harus diabaikan oleh Git.
+# Ini membantu menjaga repositori tetap bersih, ringan, dan aman
+# dengan tidak menyertakan file-file yang dihasilkan secara otomatis, file cache,
+# file lingkungan lokal, atau data sensitif.
+#
+# ------------------------------------------------------------------------------
+
+# --- [1] Lingkungan Virtual Python ---
+# Abaikan folder lingkungan virtual, nama yang paling umum adalah 'venv', 'env', atau '.venv'.
+# Ini sangat penting karena berisi semua dependensi instalasi lokal dan mungkin sangat besar.
+venv/
+env/
+.venv/
+
+# --- [2] File Cache Python ---
+# Abaikan file cache Python yang dibuat secara otomatis oleh interpreter.
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- [3] File Log dan Output ---
+# Abaikan file log, output hasil eksekusi, atau data sementara.
+*.log
+*.csv # Jika ada file CSV hasil proses atau data sementara yang tidak perlu di-version control
+*.txt # Jika ada file teks sementara
+*.zip # Arsip
+
+# --- [4] File Aset Machine Learning ---
+# Abaikan model yang telah dilatih dan scaler.
+# Ini penting karena file model dan scaler bisa besar dan seharusnya disimpan
+# di sistem penyimpanan artefak atau di-generated dari skrip training.
+# Untuk deployment ini, kita akan menyertakan .pkl secara eksplisit, tetapi dalam
+# proyek yang lebih besar, ini biasanya diabaikan.
+# lightgbm_model.pkl
+# standard_scaler.pkl
+
+# --- [5] File Spesifik Editor & IDE ---
+# Abaikan file konfigurasi yang dibuat oleh editor kode populer.
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# --- [6] File Spesifik Sistem Operasi ---
+# Abaikan file thumbnail dan metadata sistem.
+# Windows:
+Thumbs.db
+Desktop.ini
+
+# macOS:
+.DS_Store
+
+# --- [7] File Konfigurasi Sensitif & Kredensial ---
+# JANGAN PERNAH mengunggah file yang berisi password, kunci API, atau
+# informasi rahasia lainnya. File-file ini harus dikelola secara terpisah
+# (misalnya melalui variabel lingkungan atau layanan rahasia).
+*.env
+credentials.json
+config.ini
+
+# --- [8] File Notebook (jika tidak ingin diunggah) ---
+# Jika Anda hanya ingin mengunggah aplikasi deployment, dan bukan notebook
+# analisisnya, tambahkan baris ini.
+# *.ipynb
+
+# Abaikan checkpoint yang dibuat oleh Jupyter.
+.ipynb_checkpoints/
+
+# --- [9] Flask Specific ---
+# Database files
+*.db
+# Instance folder for Flask apps (if created outside of venv)
+instance/

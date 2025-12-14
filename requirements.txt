@@ -1,0 +1,16 @@
+# --- [1] Web Framework & Production Server ---
+Flask
+gunicorn
+
+# --- [2] Core Data Science Stack ---
+pandas
+numpy
+scikit-learn
+
+# --- [3] Machine Learning & Modeling ---
+xgboost
+lightgbm
+
+# --- [4] Utilities ---
+joblib
+pydantic

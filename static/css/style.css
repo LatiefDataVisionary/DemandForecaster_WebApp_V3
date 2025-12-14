@@ -1,0 +1,250 @@
+/* --- [1] Konfigurasi Global & Variabel Warna --- */
+:root {
+    --primary-color: #3b82f6;      /* Biru modern */
+    --primary-hover: #2563eb;     
+    --background-start: #e0e7ff;  /* Gradien latar belakang awal */
+    --background-end: #f8fafc;    /* Gradien latar belakang akhir */
+    --card-bg-color: rgba(255, 255, 255, 0.6); /* Warna kartu semi-transparan untuk Glassmorphism */
+    --text-color: #1f2937;         /* Abu-abu sangat gelap untuk teks */
+    --secondary-text: #6b7280;     /* Abu-abu lebih terang untuk sub-teks */
+    --border-color: rgba(209, 213, 219, 0.5); /* Border semi-transparan */
+    --error-color: #ef4444;       /* Merah terang untuk error */
+    --error-bg: rgba(254, 226, 226, 0.8);
+    --font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --card-border-radius: 20px;
+    --transition-speed: 0.3s;
+}
+
+/* --- [2] Reset Dasar & Styling Body --- */
+* { box-sizing: border-box; }
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    background-image: linear-gradient(135deg, var(--background-start), var(--background-end));
+    background-attachment: fixed;
+    color: var(--text-color);
+    margin: 0;
+    padding: 40px 20px;
+    line-height: 1.7;
+    font-size: 16px;
+    min-height: 100vh;
+}
+
+/* --- [3] Header, Main Layout, dan Footer --- */
+.main-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+.logo {
+    font-size: clamp(2rem, 5vw, 3rem); /* Ukuran font responsif */
+    font-weight: 700;
+    margin: 0;
+    color: var(--text-color);
+}
+.logo sup {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-left: 2px;
+}
+.main-header p {
+    font-size: 1.2rem;
+    color: var(--secondary-text);
+    max-width: 700px;
+    margin: 10px auto 0;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(400px, 1.2fr) 1fr;
+    gap: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.main-footer {
+    text-align: center;
+    margin-top: 80px;
+    padding-top: 20px;
+    color: var(--secondary-text);
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* --- [4] Desain Card dengan Efek "Glassmorphism" --- */
+.card {
+    background: var(--card-bg-color);
+    border-radius: var(--card-border-radius);
+    padding: 40px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+.card-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin: 0 0 35px 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--primary-color);
+}
+
+/* --- [5] Styling Form yang Disempurnakan --- */
+fieldset {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    transition: border-color var(--transition-speed);
+}
+fieldset:focus-within {
+    border-color: var(--primary-color);
+}
+legend {
+    font-weight: 600;
+    color: var(--text-color);
+    padding: 0 10px;
+    margin-left: 5px;
+    font-size: 1rem;
+}
+.form-group { margin-bottom: 22px; }
+label { display: block; margin-bottom: 10px; font-weight: 500; font-size: 0.95rem; color: var(--secondary-text); }
+
+input[type="date"], input[type="number"], input[type="text"], select {
+    width: 100%;
+    padding: 14px 18px;
+    font-family: var(--font-family);
+    font-size: 1rem;
+    border: 1px solid var(--border-color);
+    background-color: rgba(249, 250, 251, 0.8);
+    border-radius: 10px;
+    transition: all var(--transition-speed);
+}
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: var(--card-bg-color);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+}
+
+.submit-button {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(90deg, var(--primary-color), #3730a3);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+.submit-button:hover:not(:disabled) {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+}
+.submit-button:active:not(:disabled) { transform: translateY(0); box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3); }
+.submit-button:disabled {
+    background: var(--secondary-text);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* --- [6] Styling Hasil, Loader, dan Error yang Lebih Baik --- */
+.hidden { display: none !important; }
+
+.placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    color: var(--secondary-text);
+    padding: 20px;
+}
+.placeholder svg {
+    color: var(--border-color);
+    margin-bottom: 20px;
+}
+.placeholder p {
+    font-size: 1.1rem;
+    max-width: 300px;
+}
+
+.prediction-value-wrapper {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+.prediction-label { font-size: 1.2rem; color: var(--secondary-text); }
+.prediction-value {
+    font-size: clamp(3rem, 10vw, 4.5rem);
+    font-weight: 700;
+    color: var(--primary-color);
+    margin: 0 10px;
+    line-height: 1.1;
+}
+.prediction-unit { font-size: 1.5rem; color: var(--secondary-text); }
+
+.recommendation-wrapper {
+    background-color: rgba(239, 246, 255, 0.7);
+    border-left: 5px solid var(--primary-color);
+    padding: 20px 25px;
+    border-radius: 12px;
+}
+.recommendation-title { margin-top: 0; font-size: 1.3rem; color: #1e3a8a; }
+.recommendation-text { margin-bottom: 0; font-size: 1rem; }
+
+.loader {
+    width: 60px;
+    height: 60px;
+    border: 6px solid var(--border-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s ease-in-out infinite;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+error-message svg { color: var(--error-color); }
+error-message p { color: var(--error-color); font-weight: 500; }
+
+/* --- [7] Media Queries untuk Responsivitas --- */
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 768px) {
+    body { padding: 20px 15px; }
+    .card { padding: 25px; }
+    .main-header h1 { font-size: 2.2rem; }
+    .main-header p { font-size: 1rem; }
+}
+
+/* --- [8] Styling Scrollbar Kustom (Sentuhan Akhir) --- */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: var(--background-end);
+}
+::-webkit-scrollbar-thumb {
+    background-color: var(--primary-color);
+    border-radius: 10px;
+    border: 3px solid var(--background-end);
+}
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--primary-hover);
+}

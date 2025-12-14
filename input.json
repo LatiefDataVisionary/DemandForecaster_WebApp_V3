@@ -1,0 +1,41 @@
+[
+  {
+    "__comment__": "File ini adalah contoh payload (data input) untuk endpoint /predict.",
+    "__note__": "Struktur ini harus cocok dengan input form di dashboard.html dan field yang diharapkan oleh app.py.",
+
+    "Date": "2025-12-25",
+    "Store ID": "S001",
+    "Product ID": "P0006",
+    "Category": "Toys",
+    "Region": "North",
+
+    "Inventory Level": 500,
+    "Units Sold": 250,
+    "Units Ordered": 300,
+
+    "Price": 35.50,
+    "Discount": 20,
+
+    "Weather Condition": "Snowy",
+    "Promotion": 1,
+    "Competitor Pricing": 38.00,
+    "Seasonality": "Winter",
+    "Epidemic": 0,
+
+    "SUPPLIER": "Unknown",
+    "ITEM TYPE": "Unknown",
+    "RETAIL SALES": 0.0,
+    "holiday_season": 1,
+    "promotion_applied": 1,
+    "competitor_price_index": 0.0,
+    "economic_index": 0.0,
+    "weather_impact": 0,
+    "price": 0.0,
+    "discount_percentage": 0.0,
+    "sales_revenue": 0.0,
+    "demand_lag_7": 100.0, 
+    "demand_lag_28": 95.0, 
+    "demand_rolling_mean_7": 105.0, 
+    "demand_rolling_mean_28": 100.0
+  }
+]
